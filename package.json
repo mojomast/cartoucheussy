@@ -1,0 +1,28 @@
+{
+  "name": "cartoucheussy",
+  "version": "0.1.0",
+  "description": "Cartouche: a TypeScript GitHub Action/CLI for validating family handwriting transcription packets.",
+  "type": "module",
+  "bin": {
+    "cartouche": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "github-action",
+    "typescript",
+    "transcription",
+    "epigraphy",
+    "handwriting"
+  ],
+  "author": "Nous Research",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

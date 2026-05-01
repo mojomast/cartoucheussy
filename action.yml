@@ -1,0 +1,46 @@
+name: "Cartouche Transcription Packet Validator"
+description: "Validate family handwriting transcription packets and compile a Markdown Cartouche report."
+author: "Nous Research"
+
+inputs:
+  input:
+    description: "Directory containing Cartouche JSON packet files."
+    required: false
+    default: ".cartouche"
+  output:
+    description: "Path to write the Markdown report."
+    required: false
+    default: "CARTOUCHE-REPORT.md"
+  fail-on-warnings:
+    description: "Fail the action when validation warnings are present."
+    required: false
+    default: "false"
+
+outputs:
+  report-path:
+    description: "Path to the generated Cartouche Markdown report."
+    value: ${{ inputs.output }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - name: Install Cartouche dependencies
+      shell: bash
+      run: npm install
+      working-directory: ${{ github.action_path }}
+    - name: Build Cartouche TypeScript
+      shell: bash
+      run: npm run build
+      working-directory: ${{ github.action_path }}
+    - name: Run Cartouche compiler
+      shell: bash
+      run: |
+        FLAGS=""
+        if [ "${{ inputs.fail-on-warnings }}" = "true" ]; then
+          FLAGS="$FLAGS --fail-on-warnings"
+        fi
+        node "${{ github.action_path }}/dist/index.js" --input "${{ inputs.input }}" --output "${{ inputs.output }}" $FLAGS

@@ -1,0 +1,118 @@
+{
+  "packetId": "recipe-card-001",
+  "title": "Grandma Mae's Molasses Cookies",
+  "source": {
+    "objectType": "recipe card",
+    "dateEstimate": "circa 1940s",
+    "writer": "Mae Thompson",
+    "provenanceNote": "Found in the blue kitchen recipe tin; scanned by family in 2026.",
+    "language": "en",
+    "conditionFlags": ["stain over lower right", "creased top edge"]
+  },
+  "lines": [
+    {
+      "id": "L1",
+      "n": 1,
+      "diplomatic": "Molasses Cookys",
+      "normalized": "Molasses Cookies",
+      "confidence": "high",
+      "anchors": ["Molasses"]
+    },
+    {
+      "id": "L2",
+      "n": 2,
+      "diplomatic": "1 cup sugar + 1 cup [molas?]ses",
+      "normalized": "1 cup sugar and 1 cup molasses",
+      "confidence": "medium"
+    },
+    {
+      "id": "L3",
+      "n": 3,
+      "diplomatic": "add 1 t{teaspoon} soda [... 2 words]",
+      "normalized": "add 1 teaspoon soda [unreadable]",
+      "confidence": "medium"
+    },
+    {
+      "id": "L4",
+      "n": 4,
+      "diplomatic": "Bake til edges are [browne?]",
+      "normalized": "Bake until edges are brown",
+      "confidence": "medium"
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "A1",
+      "lineId": "L2",
+      "quote": "[molas?]ses",
+      "noteType": "uncertain",
+      "rationale": "Stain crosses the loop after 'molas', but the following 'ses' is clear and recipe context supports molasses.",
+      "evidenceNote": "The writer's double-s shape in L1 and L2 matches the tall terminal strokes recorded in letterform LF-s-final.",
+      "alternatives": ["molasses", "molassses"],
+      "linkedLetterforms": ["LF-s-final"]
+    },
+    {
+      "id": "A2",
+      "lineId": "L3",
+      "quote": "[... 2 words]",
+      "noteType": "lacuna",
+      "rationale": "Grease stain fully obscures two short words after soda; no restoration is attempted.",
+      "unresolvedQuestion": "Ask relatives whether Mae's card usually included 'in milk' at this step."
+    },
+    {
+      "id": "A3",
+      "lineId": "L4",
+      "quote": "[browne?]",
+      "noteType": "uncertain",
+      "rationale": "Final letter may be a flourish rather than an e; normalized line records the likely modern reading.",
+      "evidenceNote": "Known final-n in Mae's 'tin' label curls down similarly; compare LF-final-n.",
+      "alternatives": ["brown", "browne"],
+      "linkedLetterforms": ["LF-final-n"]
+    }
+  ],
+  "letterforms": [
+    {
+      "id": "LF-s-final",
+      "writer": "Mae Thompson",
+      "grapheme": "final s",
+      "confidence": "high",
+      "observations": [
+        {
+          "lineId": "L1",
+          "description": "Final s in Molasses has a tall narrow terminal stroke.",
+          "features": ["tall terminal", "narrow loop", "right slant"],
+          "context": "Molasses"
+        },
+        {
+          "lineId": "L2",
+          "description": "Final s before the clear 'es' repeats the same narrow right-slanted loop.",
+          "features": ["tall terminal", "narrow loop", "right slant"],
+          "context": "[molas?]ses"
+        }
+      ]
+    },
+    {
+      "id": "LF-final-n",
+      "writer": "Mae Thompson",
+      "grapheme": "final n",
+      "confidence": "medium",
+      "observations": [
+        {
+          "lineId": "L4",
+          "description": "Possible final n in browne/brown descends below the baseline with a return curl.",
+          "features": ["baseline dip", "return curl"],
+          "context": "[browne?]"
+        },
+        {
+          "lineId": "L3",
+          "description": "Known n in handwritten note near soda has the same baseline dip.",
+          "features": ["baseline dip", "return curl"],
+          "context": "parallel note"
+        }
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Can anyone locate another Mae Thompson cookie card for comparison?"
+  ]
+}
